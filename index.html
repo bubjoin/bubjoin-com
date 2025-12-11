@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta name="naver-site-verification" content="8865e34e7448e6ea747b6029ece115a53db7110d" />
+  <meta property="og:type" content="website"> 
+  <meta property="og:title" content="bubjoin.com">
+  <meta property="og:description" content="법조인 닷컴">
+  <meta property="og:url" content="https://bubjoin.com">
+  <meta charset="UTF-8" />
+  <title>법조인닷컴</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="법조인닷컴 - 업무 관련 참고 사이트와 각종 시험 정보를 정리한 페이지" />
+
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --bg-elevated: #ffffff;
+      --accent: #2f4f90;
+      --accent-soft: #dde5ff;
+      --text-main: #222222;
+      --text-sub: #555555;
+      --border-soft: #e0e0e0;
+      --radius-lg: 18px;
+      --radius-sm: 10px;
+      --shadow-soft: 0 14px 30px rgba(0, 0, 0, 0.05);
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: radial-gradient(circle at top, #eef2ff 0, #f5f5f7 45%, #f5f5f7 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Layout */
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(245, 245, 247, 0.9);
+      border-bottom: 1px solid rgba(224, 224, 224, 0.8);
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .logo-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 30%;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #3055a8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 14px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-link {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+        transform 0.1s ease;
+      color: #444;
+      background: transparent;
+      font: inherit;
+    }
+
+    .nav-link:hover {
+      background: rgba(47, 79, 144, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .nav-link.active {
+      background: #2f4f90;
+      color: #ffffff;
+      border-color: #203566;
+      font-weight: 600;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .section {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 40px 18px 32px;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+      gap: 26px;
+      padding-top: 34px;
+      padding-bottom: 20px;
+      align-items: center;
+    }
+
+    .hero-main {
+      background: linear-gradient(145deg, #ffffff, #f7f8ff);
+      border-radius: 26px;
+      padding: 26px 26px 22px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(214, 220, 255, 0.9);
+    }
+
+    .hero-title {
+      font-size: clamp(26px, 3vw, 30px);
+      margin: 0 0 8px;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-pill {
+      font-size: 12px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(47, 79, 144, 0.08);
+      color: #2f4f90;
+      border: 1px solid rgba(47, 79, 144, 0.15);
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+    }
+
+    .hero-highlight {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px dashed rgba(115, 132, 178, 0.65);
+      font-size: 13px;
+      color: #3a4260;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .hero-highlight-badge {
+      font-weight: 600;
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #2f4f90;
+      color: #ffffff;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: #666;
+    }
+
+    .hero-meta span {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.03);
+    }
+
+    .hero-side {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+      border: 1px solid rgba(220, 224, 244, 0.9);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.04);
+      font-size: 13px;
+    }
+
+    .hero-card h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: #2f3657;
+    }
+
+    .hero-card p {
+      margin: 0 0 6px;
+      color: #555;
+    }
+
+    .hero-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .hero-chip {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(47, 79, 144, 0.06);
+      color: #384d7e;
+    }
+
+    /* Section headings */
+    .sec-heading {
+      font-size: 20px;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .sec-kicker {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #888;
+    }
+
+    .sec-desc {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: #666;
+    }
+
+    /* Content layout */
+    .link-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .link-group {
+      background: var(--bg-elevated);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      padding: 14px 14px 10px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.03);
+    }
+
+    .link-group h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: #2f3657;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .group-tag {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #f4f6ff;
+      color: #4f5d9f;
+    }
+
+    .link-group p {
+      margin: 0 0 6px;
+      font-size: 12px;
+      color: #777;
+    }
+
+    .link-group ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .link-group li {
+      padding: 4px 0;
+      border-top: 1px dashed rgba(229, 229, 229, 0.9);
+    }
+
+    .link-group li:first-child {
+      border-top: none;
+    }
+
+    .link-note {
+      display: block;
+      font-size: 11px;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    /* 시험정보 추가 설명 텍스트 */
+    .text-block {
+      font-size: 13px;
+      color: #555;
+      padding: 10px 0 4px;
+      border-top: 1px dashed rgba(229, 229, 229, 0.9);
+      margin-top: 6px;
+      white-space: normal;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-soft);
+      background: #f6f6f8;
+      margin-top: 26px;
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 16px 18px 22px;
+      font-size: 12px;
+      color: #777;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-quote {
+      font-style: italic;
+      color: #555;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .footer-meta span {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.03);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .footer-email a {
+      font-weight: 500;
+    }
+
+    .footer-credit {
+      font-size: 11px;
+      color: #999;
+    }
+
+    /* Back to top button */
+    .back-to-top {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(47, 79, 144, 0.25);
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 20px;
+      color: #2f4f90;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 30;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 840px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-side {
+        order: -1;
+      }
+      .link-columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .nav-inner {
+        padding-inline: 14px;
+      }
+      .section {
+        padding-inline: 14px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero-main {
+        padding: 18px 16px 16px;
+      }
+      .hero-title {
+        font-size: 22px;
+        flex-wrap: wrap;
+      }
+      .hero-sub {
+        font-size: 13px;
+      }
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .footer-inner {
+        padding-inline: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- NAV -->
+    <header>
+      <div class="nav-inner">
+        <div class="logo">
+          <div class="logo-badge">법</div>
+          <span>법조인닷컴</span>
+        </div>
+        <nav>
+          <button class="nav-link active" data-target="home">홈</button>
+          <button class="nav-link" data-target="work">업무 관련 참고</button>
+          <button class="nav-link" data-target="exam">각종 시험 정보</button>
+          <button class="nav-link" data-target="contact">연락처</button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- HOME / HERO -->
+      <section id="home" class="section">
+        <div class="hero">
+          <div class="hero-main">
+            <div class="sec-kicker">BUBJOIN.COM</div>
+            <h1 class="hero-title">
+              법조인닷컴
+              <span class="hero-pill">Good bye, Charlie</span>
+            </h1>
+            <p class="hero-sub">
+              소장 작성 등 업무를 하면서 도움이 되었던 웹사이트와 각종 시험 정보를 모아 둔 작은 북마크 페이지입니다.
+            </p>
+
+            <div class="hero-highlight">
+              <span class="hero-highlight-badge">소개</span>
+              <span>
+                <strong>업무 관련 참고</strong>에서는 법령·판례·소송·민원 등 실무에 필요한 사이트를, 
+                <strong>각종 시험 정보</strong>에서는 변호사시험, 공무원시험, 자격시험 등 준비에 도움이 되는 링크와 간단한 메모를 정리했습니다.
+              </span>
+            </div>
+
+            <div class="hero-meta">
+              <span>법조・공공・자격시험 정보 모음</span>
+              <span>북마크 업데이트 범위: 2012 - 2025</span>
+            </div>
+          </div>
+
+          <aside class="hero-side">
+            <div class="hero-card">
+              <h3>업무 관련 참고</h3>
+              <p>
+                법령·판례 검색, 전자소송, 민원 및 정보공개, 부동산·경매, 각종 통계와 연구자료까지, 
+                실무에서 바로 열어볼 수 있는 사이트들을 모았습니다.
+              </p>
+              <div class="hero-chip-row">
+                <span class="hero-chip">대법원 선고</span>
+                <span class="hero-chip">국가법령정보</span>
+                <span class="hero-chip">형사사법포털(KICS)</span>
+                <span class="hero-chip">전자민원센터</span>
+              </div>
+            </div>
+
+            <div class="hero-card">
+              <h3>각종 시험 정보</h3>
+              <p>
+                변호사시험, 공인노무사, 공인중개사, 공무원시험, 회계사, 세무사 등 
+                응시자격·시험구성·점수·준비 팁 등을 짧게 메모 형태로 남겨 두었습니다.
+              </p>
+              <div class="hero-chip-row">
+                <span class="hero-chip">변호사시험</span>
+                <span class="hero-chip">노무사・중개사</span>
+                <span class="hero-chip">공무원 시험</span>
+                <span class="hero-chip">각종 자격증</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 업무 관련 참고 -->
+      <section id="work" class="section">
+        <p class="sec-kicker">REFERENCE FOR WORK</p>
+        <h2 class="sec-heading">업무 관련 참고</h2>
+        <p class="sec-desc">
+          실무에서 자주 찾게 되는 <strong>법령·판례</strong>, <strong>법원·검찰·경찰</strong>, 
+          <strong>소송・민원・등기・부동산</strong>, <strong>연구 및 통계자료</strong> 관련 사이트를 
+          주제별로 정리한 영역입니다.
+        </p>
+
+        <div class="link-columns">
+          <!-- 법령 및 판례 / 형사 / 법원 / 검찰 / 경찰 -->
+          <div class="link-group">
+            <h3>
+              법령 및 판례
+              <span class="group-tag">법령·판례 검색</span>
+            </h3>
+            <ul>
+              <li>
+                <a href="https://www.scourt.go.kr/supreme/info/JpBoardListAction.work?gubun=1" target="_blank">
+                  대법원 선고
+                </a>
+                <span class="link-note">사안 개요와 쟁점을 확인 가능</span>
+              </li>
+              <li>
+                <a href="https://law.go.kr/" target="_blank">국가법령정보센터</a>
+                <span class="link-note">법령, 자치법규, 행정규칙 검색</span>
+              </li>
+              <li>
+                <a href="https://seoul.scourt.go.kr/common/util/sagubun_all.jsp" target="_blank">사건구분</a>
+                <span class="link-note">서울중앙지법 사건구분 및 사건번호 안내</span>
+              </li>
+              <li>
+                <a href="https://www.scourt.go.kr/portal/news/NewsListAction.work?gubun=4&type=5" target="_blank">
+                  판례속보
+                </a>
+              </li>
+              <li>
+                <a href="https://www.scourt.go.kr/portal/dcboard/DcNewsListAction.work?gubun=44" target="_blank">
+                  전국법원 주요판결
+                </a>
+              </li>
+              <li>
+                <a href="https://www.scourt.go.kr/portal/news/NewsListAction.work?gubun=2" target="_blank">
+                  언론보도판결
+                </a>
+              </li>
+              <li>
+                <a href="https://glaw.scourt.go.kr/wsjo/intesrch/sjo022.do" target="_blank">
+                  법원종합법률정보
+                </a>
+              </li>
+              <li>
+                <a href="http://likms.assembly.go.kr/" target="_blank">국회정보시스템</a>
+              </li>
+              <li>
+                <a href="https://library.scourt.go.kr/" target="_blank">법원도서관</a>
+              </li>
+              <li>
+                <a href="https://www.moleg.go.kr/index.es?sid=a1" target="_blank">법제처 홈페이지</a>
+              </li>
+              <li>
+                <a href="https://blog.naver.com/molegin" target="_blank">법제처 블로그</a>
+              </li>
+              <li>
+                <a href="http://www.unilaw.go.kr/mainIndex.do" target="_blank">통일법제데이터베이스</a>
+              </li>
+              <li>
+                <a href="https://elaw.klri.re.kr/kor_service/main.do" target="_blank">
+                  한국법제연구원 법령번역센터
+                </a>
+              </li>
+            </ul>
+
+            <div class="text-block">
+              형사·민사 실무에서 자주 사용하는 판례·법령 검색창구를 한 번에 모아 두었습니다.
+              대법원, 법제처, 국회, 법원도서관 등 공식 출처 링크들입니다.
+            </div>
+
+            <h3>
+              형사 / KICS
+              <span class="group-tag">형사사법</span>
+            </h3>
+            <ul>
+              <li>
+                <a href="https://www.kics.go.kr/" target="_blank">형사사법포털(KICS)</a>
+                <span class="link-note">경찰·검찰·법원 사건 조회</span>
+              </li>
+              <li>
+                <a href="https://sc.scourt.go.kr/sc/krsc/main/Main.work" target="_blank">양형위원회</a>
+              </li>
+              <li>
+                <a href="https://minwon.moj.go.kr/minwon/index.do" target="_blank">
+                  법무부 온라인 민원서비스
+                </a>
+              </li>
+              <li>
+                <a href="https://support.klac.or.kr/front/contents/contentsView.do?dirId=07&contentId=029" target="_blank">
+                  형법 죄명별 공소시효 일람표
+                </a>
+              </li>
+              <li>
+                <a href="https://www.scourt.go.kr/sc/exp/main.work" target="_blank">국민양형체험 프로그램</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="link-group">
+            <h3>
+              법원
+              <span class="group-tag">사건 조회 · 양식</span>
+            </h3>
+            <ul>
+              <li>
+                <a href="https://www.scourt.go.kr/portal/information/events/search/search.jsp" target="_blank">
+                  대한민국 법원 나의사건검색
+                </a>
+              </li>
+              <li>
+                <a href="https://www.scourt.go.kr/scourt/index.html" target="_blank">대한민국 법원</a>
+                <span class="link-note">대국민 서비스, 각종 양식</span>
+              </li>
+              <li>
+                <a href="https://www.ccourt.go.kr/site/kor/main.do" target="_blank">헌법재판소</a>
+              </li>
+              <li>
+                <a href="https://www.hcaf.mil.kr/user/indexMain.action?siteId=hcaf" target="_blank">군사법원</a>
+              </li>
+              <li>
+                <a href="https://sladmin.scourt.go.kr/main/new/Main.work" target="_blank">서울행정법원</a>
+              </li>
+              <li>
+                <a href="https://decide/new/DecideList.work" target="_blank">
+                  (서울) 판결서 사본 제공 신청
+                </a>
+              </li>
+              <li>
+                <a href="https://seoul.scourt.go.kr/common/wcd/wcd.jsp" target="_blank">
+                  (서울) 판결서 인터넷 열람
+                </a>
+              </li>
+              <li>
+                <a href="https://www.scourt.go.kr/portal/pds/foundation/index.html" target="_blank">
+                  사법발전재단 자료
+                </a>
+              </li>
+              <li>
+                <a href="https://help.scourt.go.kr/nm/main/index.html" target="_blank">
+                  전자민원센터
+                </a>
+              </li>
+              <li>
+                <a href="https://pro-se.scourt.go.kr/wsh/wsh000/WSHMain.jsp" target="_blank">
+                  나홀로소송
+                </a>
+              </li>
+            </ul>
+
+            <h3>
+              검찰 / 경찰
+              <span class="group-tag">수사기관</span>
+            </h3>
+            <ul>
+              <li>
+                <a href="https://www.spo.go.kr/site/spo/main.do" target="_blank">대검찰청</a>
+                <span class="link-note">민원서식, 통계자료</span>
+              </li>
+              <li>
+                <a href="https://www.police.go.kr/index.do" target="_blank">경찰청</a>
+              </li>
+              <li>
+                <a href="https://www.police.go.kr/user/bbs/BD_selectBbsList.do?q_bbsCode=1038&q_tab=1" target="_blank">
+                  전국 경찰관서 안내
+                </a>
+              </li>
+            </ul>
+
+            <h3>
+              생활법령 / 법률구조
+              <span class="group-tag">민원·생활</span>
+            </h3>
+            <ul>
+              <li>
+                <a href="https://www.easylaw.go.kr/CSP/Main.laf" target="_blank">
+                  찾기 쉬운 생활법령정보
+                </a>
+              </li>
+              <li>
+                <a href="https://www.klac.or.kr/" target="_blank">대한법률구조공단</a>
+              </li>
+              <li>
+                <a href="https://support.klac.or.kr/front/main.do" target="_blank">
+                  혼자하는소송법률지원센터
+                </a>
+              </li>
+              <li>
+                <a href="https://www.childsupport.or.kr/index.do" target="_blank">양육비이행관리원</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <br />
+
+        <!-- 계약, 변호사 단체, 연구/통계 등 -->
+        <div class="link-columns">
+          <div class="link-group">
+            <h3>
+              계약 · 공정거래
+              <span class="group-tag">계약/약관</span>
+            </h3>
+            <p>
+              각 부처와 공정거래위원회 등에서 고시하는 표준계약서, 약관 등을 확인할 수 있는 링크입니다.
+            </p>
+            <ul>
+              <li>
+                <a href="https://www.ftc.go.kr/www/contents.do?key=199" target="_blank">공정거래위원회</a>
+                <span class="link-note">표준약관 등 제공</span>
+              </li>
+            </ul>
+
+            <h3>
+              대한변협 및 변호사회
+              <span class="group-tag">변호사 단체</span>
+            </h3>
+            <ul>
+              <li>
+                <a href="https://www.koreanbar.or.kr/pages/main/main.asp" target="_blank">대한변협</a>
+              </li>
+              <li>
+                <a href="https://career.koreanbar.or.kr/main/main.asp" target="_blank">
+                  대한변협 취업정보센터
+                </a>
+              </li>
+              <li>
+                <a href="http://new.edukba.org/" target="_blank">대한변협 연수 홈페이지</a>
+              </li>
+              <li>
+                <a href="http://news.koreanbar.or.kr/" target="_blank">법조신문</a>
+              </li>
+              <li>
+                <a href="https://edu.koreanbar.or.kr/web/main/main_card/SITE_00100" target="_blank">
+                  온라인변호사연수원
+                </a>
+              </li>
+              <li>
+                <a href="https://www.koreanbar.or.kr/pages/introduce/organization_3.asp" target="_blank">
+                  지방변호사회 목록(대한변협)
+                </a>
+              </li>
+              <li>
+                <a href="https://www.seoulbar.or.kr/main/mainPage.do" target="_blank">서울지방변호사회</a>
+              </li>
+              <li>
+                <a href="http://www.ngbar.or.kr/" target="_blank">경기북부지방변호사회</a>
+              </li>
+              <li>
+                <a href="https://incheonbar.or.kr:40002/" target="_blank">인천지방변호사회</a>
+              </li>
+              <li>
+                <a href="https://www.gyeonggibar.or.kr/Default.asp" target="_blank">경기중앙지방변호사회</a>
+              </li>
+              <li>
+                <a href="http://www.gwbar.or.kr/" target="_blank">강원지방변호사회</a>
+              </li>
+              <li>
+                <a href="http://cbbar.or.kr/" target="_blank">충북지방변호사회</a>
+              </li>
+              <li>
+                <a href="https://via.cbbar.or.kr/" target="_blank">충북 변호사회 온라인 경유</a>
+              </li>
+              <li>
+                <a href="https://daejeonbar.or.kr:6019/" target="_blank">대전지방변호사회</a>
+              </li>
+              <li>
+                <a href="http://www.daegubar.or.kr/" target="_blank">대구지방변호사회</a>
+              </li>
+              <li>
+                <a href="http://www.busanbar.or.kr/" target="_blank">부산지방변호사회</a>
+              </li>
+              <li>
+                <a href="http://ulsanbar.or.kr/" target="_blank">울산지방변호사회</a>
+              </li>
+              <li>
+                <a href="http://www.gnbar.or.kr/" target="_blank">경남지방변호사회</a>
+              </li>
+              <li>
+                <a href="http://www.kjbar.or.kr/" target="_blank">광주지방변호사회</a>
+              </li>
+              <li>
+                <a href="http://www.jbbar.or.kr/" target="_blank">전라북도지방변호사회</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="link-group">
+            <h3>
+              민원 · 정보공개
+              <span class="group-tag">공공 포털</span>
+            </h3>
+            <ul>
+              <li>
+                <a href="https://efamily.scourt.go.kr/index.jsp" target="_blank">
+                  전자가족관계등록시스템
+                </a>
+              </li>
+              <li>
+                <a href="https://www.open.go.kr/com/main/mainView.do" target="_blank">
+                  대한민국 정보공개
+                </a>
+              </li>
+              <li>
+                <a href="https://www.data.go.kr/" target="_blank">공공데이터포털</a>
+              </li>
+              <li>
+                <a href="https://www.gov.kr/portal/main" target="_blank">정부24</a>
+              </li>
+              <li>
+                <a href="http://www.moel.go.kr/index.do" target="_blank">고용노동부</a>
+              </li>
+              <li>
+                <a href="https://kosis.kr/index/index.do" target="_blank">국가통계포털 KOSIS</a>
+              </li>
+              <li>
+                <a href="https://www.mtongji.or.kr/" target="_blank">민방위전자통지센터</a>
+              </li>
+              <li>
+                <a href="https://open.law.go.kr/LSO/main.do" target="_blank">국가법령정보 공동활용</a>
+              </li>
+            </ul>
+
+            <h3>
+              연구 및 자문 · 통계
+              <span class="group-tag">연구·자료</span>
+            </h3>
+            <ul>
+              <li>
+                <a href="https://www.kiip.re.kr/index.do" target="_blank">한국지식재산연구원</a>
+              </li>
+              <li>
+                <a href="https://dl.nanet.go.kr/" target="_blank">국회전자도서관</a>
+              </li>
+              <li>
+                <a href="http://iipti.kipo.go.kr/main.do" target="_blank">국제지식재산연수원</a>
+              </li>
+              <li>
+                <a href="http://www.legaledu.co.kr/" target="_blank">
+                  법률신문 리걸에듀 원격평생교육원
+                </a>
+              </li>
+              <li>
+                <a href="https://kosis.kr/index/index.do" target="_blank">국가통계포털(각종 통계)</a>
+              </li>
+              <li>
+                <a href="http://www.cak.or.kr/board/boardList.do?boardId=spend_wage&menuId=61" target="_blank">
+                  대한건설협회
+                </a>
+              </li>
+              <li>
+                <a href="https://www.kams.or.kr/" target="_blank">대한의학회</a>
+              </li>
+              <li>
+                <a href="https://nedrug.mfds.go.kr/index" target="_blank">의약품안전나라</a>
+              </li>
+              <li>
+                <a href="https://kosis.kr/index/index.do" target="_blank">국가통계포털(고용·임금 등)</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <br />
+
+        <!-- 등기·부동산·지도 -->
+        <div class="link-columns">
+          <div class="link-group">
+            <h3>
+              등기 · 부동산 절차
+              <span class="group-tag">등기·소유권</span>
+            </h3>
+            <ul>
+              <li>
+                <a href="http://www.iros.go.kr/PMainJ.jsp" target="_blank">인터넷등기소</a>
+              </li>
+              <li>
+                <a href="https://land.seoul.go.kr:444/land/broker/selfRgistTrade.do" target="_blank">
+                  나홀로등기
+                </a>
+              </li>
+              <li>
+                <a href="https://korea.legal/" target="_blank">신우법무사</a>
+              </li>
+              <li>
+                <a href="http://lawm.co.kr/" target="_blank">복도깨비</a>
+              </li>
+            </ul>
+
+            <h3>
+              부동산 · 경매 · 공매
+              <span class="group-tag">부동산 정보</span>
+            </h3>
+            <ul>
+              <li>
+                <a href="https://www.reb.or.kr/r-one/main.do" target="_blank">
+                  부동산통계정보시스템(R-ONE)
+                </a>
+              </li>
+              <li>
+                <a href="https://www.reb.or.kr/reb/main.do" target="_blank">한국부동산원</a>
+              </li>
+              <li>
+                <a href="http://www.eum.go.kr/web/am/amMain.jsp" target="_blank">토지이음</a>
+              </li>
+              <li>
+                <a href="https://rt.molit.go.kr/" target="_blank">실거래가 공개시스템</a>
+              </li>
+              <li>
+                <a href="https://www.realtyprice.kr/notice/main/mainBody.htm" target="_blank">
+                  부동산 공시가격 알리미
+                </a>
+              </li>
+              <li>
+                <a href="https://www.courtauction.go.kr/" target="_blank">법원경매</a>
+              </li>
+              <li>
+                <a href="https://www.onbid.co.kr/op/dsa/main/main.do" target="_blank">온비드</a>
+              </li>
+              <li>
+                <a href="https://yklawyer.tistory.com/" target="_blank">더리드</a>
+              </li>
+              <li>
+                <a href="https://hogangnono.com/" target="_blank">호갱노노</a>
+              </li>
+              <li>
+                <a href="https://www.valueupmap.com/" target="_blank">밸류맵</a>
+              </li>
+              <li>
+                <a href="https://madangs.com/" target="_blank">경매마당</a>
+              </li>
+              <li>
+                <a href="https://kbland.kr/" target="_blank">KB부동산</a>
+              </li>
+              <li>
+                <a href="https://asil.kr/asil/index.jsp" target="_blank">아실</a>
+              </li>
+              <li>
+                <a href="https://aptgin.com/root_main" target="_blank">부동산지인</a>
+              </li>
+              <li>
+                <a href="https://xn--989a00af8jnslv3dba.com/" target="_blank">부동산계산기</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="link-group">
+            <h3>
+              우편 · 국어 · 지도
+              <span class="group-tag">실무편의</span>
+            </h3>
+            <ul>
+              <li>
+                <a href="https://www.korean.go.kr/" target="_blank">국립국어원</a>
+                <span class="link-note">맞춤법·띄어쓰기 상담</span>
+              </li>
+              <li>
+                <a href="https://www.epost.go.kr/main.retrieveMainPage.comm" target="_blank">
+                  인터넷우체국
+                </a>
+                <span class="link-note">내용증명·등기배송조회 등</span>
+              </li>
+              <li>
+                <a href="https://www.safemap.go.kr/main/smap.do" target="_blank">생활안전지도</a>
+              </li>
+              <li>
+                <a href="https://map.naver.com/" target="_blank">네이버지도</a>
+              </li>
+              <li>
+                <a href="https://map.kakao.com/" target="_blank">카카오맵</a>
+              </li>
+            </ul>
+
+            <div class="text-block">
+              실제 업무에서 자주 열어보는 <strong>지도, 주소, 우편, 국어, 안전정보</strong> 관련 사이트입니다.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 각종 시험 정보 -->
+      <section id="exam" class="section">
+        <p class="sec-kicker">EXAM & CAREER</p>
+        <h2 class="sec-heading">각종 시험 정보</h2>
+        <p class="sec-desc">
+          주요 시험별로 <strong>개요, 시험구성, 점수 체계, 준비 팁</strong> 등을 짧게 메모해 두었습니다. 
+          (세부 점수·연도 정보는 작성 당시 기준이며, 최신 공고는 반드시 각 시험 공식 사이트에서 확인해야 합니다.)
+        </p>
+
+        <div class="link-columns">
+          <div class="link-group">
+            <h3>
+              한국사능력검정시험
+              <span class="group-tag">기본 자격</span>
+            </h3>
+            <ul>
+              <li>
+                <a href="https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=0099" target="_blank">
+                  큐넷 한국사능력검정시험
+                </a>
+                <span class="link-note">한국산업인력공단</span>
+              </li>
+            </ul>
+            <div class="text-block">
+              <strong>시험</strong> : 국사편찬위원회 시험. 최근 사고력을 요구하는 문제와 사료 활용이 증가.<br />
+              <strong>용도</strong> : 공무원 시험 응시자격은 보통 한국사 2급(심화) 이상.<br />
+              <strong>점수</strong> : 심화 기준 80점 이상 1급, 70점 이상 2급.<br />
+              <strong>팁</strong> : 만화 교과서 한국사 + 개념완성 교재 조합으로 2급 가능.
+            </div>
+
+            <h3>
+              변호사시험
+              <span class="group-tag">법조 진입</span>
+            </h3>
+            <ul>
+              <li>
+                <a href="https://www.moj.go.kr/moj/2126/subview.do" target="_blank">
+                  법무부 변호사시험 정보
+                </a>
+              </li>
+              <li>
+                <a href="http://mojb.uwayapply.com/mojb_index.htm" target="_blank">
+                  변호사시험 원서접수 (Uway)
+                </a>
+              </li>
+              <li>
+                <a href="http://info.leet.or.kr/" target="_blank">법전협 모의고사/정보</a>
+              </li>
+            </ul>
+            <div class="text-block">
+              <strong>CBT</strong> : 2024년부터 컴퓨터 기반 시험.<br />
+              <strong>기출</strong> : 변호사시험 및 모의시험 기출이 존재, 유형 변천(2010 공포 → 2011 첫 모의 → 2012 제1회 시험).<br />
+              <strong>합격선</strong> : 제1회부터 회차별 합격점수 (예: 1회 720.46, 5회 862.37, 10회 895.85 등).<br />
+              <strong>모의고사</strong> : 통상 매년 6·8·10월(소위 6모, 8모, 10모) 3회 실시, 법학전문대학원협의회 주관.
+            </div>
+
+            <h3>
+              공인노무사
+              <span class="group-tag">노동 전문</span>
+            </h3>
+            <ul>
+              <li>
+                <a href="https://www.q-net.or.kr/man001.do?gSite=L&gId=05" target="_blank">
+                  큐넷 공인노무사
+                </a>
+              </li>
+            </ul>
+            <div class="text-block">
+              <strong>시험 주관</strong> : 한국산업인력공단, 1·2·3차 시험 구조.<br />
+              <strong>특징</strong> : 1·2차 합격은 각 1년 유예, 최소 선발인원 300명, 영어과목은 공인어학성적 대체.<br />
+              <strong>1차</strong> : 노동법(1)(2), 민법, 사회보험법, 경제학·경영학 중 택1. 과목당 25문제, 과락 40점, 평균 60점.<br />
+              <strong>경향</strong> : 노동법 기출만으로 60점 확보는 쉽지 않음.
+            </div>
+
+            <h3>
+              공인중개사
+              <span class="group-tag">부동산</span>
+            </h3>
+            <ul>
+              <li>
+                <a href="https://www.q-net.or.kr/man001.do?gSite=L&gId=08" target="_blank">
+                  큐넷 공인중개사
+                </a>
+              </li>
+            </ul>
+            <div class="text-block">
+              <strong>접수</strong> : 시험은 10월, 접수는 8월경.<br />
+              <strong>1차</strong> : 부동산학개론(감정평가론 포함) + 민법 및 민사특별법(부동산 중개 관련). 두 과목 모두 40점 이상 + 평균 60점.<br />
+              <strong>2차</strong> : 중개실무, 부동산공법, 공시법, 세법. 역시 과목별 40점 이상 + 평균 60점.<br />
+              <strong>팁</strong> : 1차는 기출 중심 준비, 2차 과목 분류와 에듀윌 공인툰 등 입문교재.
+            </div>
+          </div>
+
+          <div class="link-group">
+            <h3>
+              공무원시험
+              <span class="group-tag">5급·7급·9급</span>
+            </h3>
+            <ul>
+              <li>
+                <a href="https://www.gosi.kr/" target="_blank">사이버국가고시센터</a>
+              </li>
+              <li>
+                <a href="https://0gichul.com/" target="_blank">공기출(기출 문제)</a>
+              </li>
+              <li>
+                <a href="https://exam.scourt.go.kr/wex/EXSuperSvl?cmd=EXHomeCmd" target="_blank">
+                  대한민국 법원 시험정보
+                </a>
+              </li>
+            </ul>
+            <div class="text-block">
+              <strong>공통</strong> : 한국사능력검정 2급 이상, 공인 영어성적 등 요구되는 경우 많음.<br />
+              <strong>5급 행정</strong> : 1차 PSAT(언어논리·자료해석·상황판단) + 헌법 패스 점수, 2차는 행정법·행정학·경제학·정치학 등, 3차 면접.<br />
+              <strong>7급·9급</strong> : 직렬별 과목 구성 상이하나, 국어·영어·한국사는 공통으로 등장.<br />
+              <strong>유의</strong> : 가산점 등록기간, 시험제도 변동 등 세부사항은 매년 공고 확인 필요.
+            </div>
+
+            <h3>
+              회계·세무·변리·관세 등 전문자격
+              <span class="group-tag">전문직 자격</span>
+            </h3>
+            <ul>
+              <li>
+                <a href="https://cpa.fss.or.kr/main.action" target="_blank">공인회계사</a>
+              </li>
+              <li>
+                <a href="https://www.q-net.or.kr/man001.do?gSite=L&gId=22" target="_blank">세무사</a>
+              </li>
+              <li>
+                <a href="https://www.q-net.or.kr/man001.do?gSite=L&gId=60" target="_blank">감정평가사</a>
+              </li>
+              <li>
+                <a href="https://www.q-net.or.kr/man001.do?gSite=L&gId=51" target="_blank">변리사</a>
+              </li>
+              <li>
+                <a href="https://www.q-net.or.kr/man001.do?gSite=L&gId=24" target="_blank">관세사</a>
+              </li>
+              <li>
+                <a href="https://www.insis.or.kr:8443/exam-guide/exam-system.jsp" target="_blank">
+                  보험계리사
+                </a>
+              </li>
+              <li>
+                <a href="https://www.insis.or.kr:8443/index.jsp" target="_blank">손해사정사</a>
+              </li>
+            </ul>
+            <div class="text-block">
+              각 자격별로 <strong>1차(객관식) + 2차(논술/주관식)</strong> 구조, 
+              영어 과목의 공인 어학성적 대체, 최소 선발 인원 등 특징.
+            </div>
+
+            <h3>
+              정보처리기사 · 독학사 · 학점은행 등
+              <span class="group-tag">기타 자격</span>
+            </h3>
+            <ul>
+              <li>
+                <a href="http://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=1320" target="_blank">
+                  정보처리기사
+                </a>
+              </li>
+              <li>
+                <a href="https://bdes.nile.or.kr/nile/base/bdesMain.do" target="_blank">독학사</a>
+              </li>
+              <li>
+                <a href="https://bank1.jinhakapply.com/ApplyV8/Main.aspx" target="_blank">독학사 원서접수</a>
+              </li>
+              <li>
+                <a href="https://www.cb.or.kr/creditbank/base/nMain.do" target="_blank">학점은행</a>
+              </li>
+              <li>
+                <a href="https://www.knou.ac.kr/knou/index.do?epTicket=LOG" target="_blank">방송통신대학</a>
+              </li>
+              <li>
+                <a href="https://www.uopeople.edu/" target="_blank">University of the People</a>
+              </li>
+              <li>
+                <a href="https://www.dataq.or.kr/www/main.do" target="_blank">데이터자격검정</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <br />
+
+        <div class="link-columns">
+          <div class="link-group">
+            <h3>
+              디지털 포렌식 · 경찰 관련
+              <span class="group-tag">수사·포렌식</span>
+            </h3>
+            <ul>
+              <li>
+                <a href="https://exam.forensickorea.org/" target="_blank">
+                  디지털 포렌식 2급 (시험)
+                </a>
+              </li>
+              <li>
+                <a href="https://grad.police.ac.kr/home.do" target="_blank">치안대학원</a>
+              </li>
+              <li>
+                <a href="https://public.jinhakapply.com/PoliceV2/main.aspx" target="_blank">
+                  경찰 인터넷 원서접수
+                </a>
+              </li>
+            </ul>
+
+            <h3>
+              워드 · 한국어능력
+              <span class="group-tag">기초 스킬</span>
+            </h3>
+            <ul>
+              <li>
+                <a href="https://license.korcham.net/indexmain.jsp" target="_blank">
+                  워드프로세서 (대한상공회의소)
+                </a>
+              </li>
+              <li>
+                <a href="https://www.klt.or.kr/" target="_blank">KBS 한국어 능력시험</a>
+              </li>
+              <li>
+                <a href="https://edu.klt.or.kr/" target="_blank">
+                  KBS 한국어 능력시험 온라인교육센터
+                </a>
+              </li>
+            </ul>
+            <div class="text-block">
+              워드, 한국어 능력시험 등 기본 문서작성·국어능력을 보여줄 수 있는 자격들에 대한
+              준비 팁과 시험 응시 요령(먼저 전체 타이핑 후 편집 등) 존재.
+            </div>
+          </div>
+
+          <div class="link-group">
+            <h3>
+              장학·채용·기타
+              <span class="group-tag">진로·경력</span>
+            </h3>
+            <ul>
+              <li>
+                <a href="https://www.kosaf.go.kr/ko/main.do" target="_blank">한국장학재단</a>
+                <span class="link-note">학자금대출 관리 등</span>
+              </li>
+              <li>
+                <a href="https://gosi.assembly.go.kr/" target="_blank">국회채용시스템</a>
+                <span class="link-note">입법고시 포함 각종 채용</span>
+              </li>
+              <li>
+                <a href="https://www.gosi.kr/" target="_blank">사이버국가고시센터</a>
+              </li>
+              <li>
+                <a href="https://exam.scourt.go.kr/wex/EXSuperSvl?cmd=EXHomeCmd" target="_blank">
+                  법원 시험 정보 (사무·등기 등)
+                </a>
+              </li>
+              <li>
+                <a href="https://0gichul.com/" target="_blank">공기출</a>
+              </li>
+            </ul>
+
+            <h3>
+              자전거 국토종주
+              <span class="group-tag">번외</span>
+            </h3>
+            <ul>
+              <li>
+                <a href="https://www.bike.go.kr/index.do" target="_blank">
+                  자전거 행복나눔 (국토종주 정보)
+                </a>
+              </li>
+            </ul>
+            <div class="text-block">
+              시험·업무와 별개로, 자전거 국토종주에 대한 간단한 메모:
+              혼자보다는 동행이 좋고, 숙소를 미리 확보하며, 예기치 못한 날씨에서는 안전을 최우선으로 
+              일정을 조정.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact / Footer Anchor -->
+      <section id="contact" class="section">
+        <p class="sec-kicker">CONTACT</p>
+        <h2 class="sec-heading">연락처 및 안내</h2>
+        <p class="sec-desc">
+          법조인닷컴에 정리된 링크와 메모는 개인적인 기록 성격이 강하며, 
+          최신 정보·제도 변경 여부는 반드시 각 기관의 공식 홈페이지에서 다시 확인해야 합니다.
+        </p>
+        <div class="link-columns">
+          <div class="link-group">
+            <h3>이메일</h3>
+            <p>사이트에 대한 문의나 제안이 있다면 아래 주소로 연락할 수 있습니다.</p>
+            <ul>
+              <li>
+                <strong>이메일</strong> :
+                <a href="mailto:bubjoin@gmail.com">bubjoin@gmail.com</a>
+              </li>
+            </ul>
+          </div>
+          <div class="link-group">
+            <h3>주의 사항</h3>
+            <ul>
+              <li>
+                링크 및 설명은 작성 당시 기준 메모입니다.
+              </li>
+              <li>
+                시험 제도·응시 자격·합격선·사이트 주소 등은 수시로 변경될 수 있습니다.
+              </li>
+              <li>
+                중요한 지원이나 결정 전에는 반드시 해당 기관 공지사항을 직접 확인해야 합니다.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-quote">
+            역경을 이겨내고 핀 꽃이 가장 아름답다
+          </div>
+          <div class="footer-meta">
+            <span>법조인닷컴</span>
+            <span>All Rights Reserved 2012 - 2025.</span>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div class="footer-email">
+            연락처 :
+            <a href="mailto:bubjoin@gmail.com">bubjoin@gmail.com</a>
+          </div>
+          <div class="footer-credit">
+            본 페이지의 내용들은 비정기적으로 종종 업데이트 됩니다.
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to top -->
+    <button class="back-to-top" id="backToTop" aria-label="맨 위로">
+      ↑
+    </button>
+  </div>
+
+  <script>
+    // Smooth section scroll + nav active state
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY - 76; // header height offset
+      window.scrollTo({ top, behavior: "smooth" });
+    }
+
+    navLinks.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.target;
+        if (!target) return;
+        scrollToSection(target);
+      });
+    });
+
+    function updateActiveNav() {
+      const sections = ["home", "work", "exam", "contact"];
+      const scrollPos = window.scrollY;
+      let currentId = "home";
+
+      sections.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const offsetTop = el.offsetTop - 120;
+        if (scrollPos >= offsetTop) {
+          currentId = id;
+        }
+      });
+
+      navLinks.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.target === currentId);
+      });
+    }
+
+    window.addEventListener("scroll", updateActiveNav);
+
+    // Back-to-top button
+    const backToTop = document.getElementById("backToTop");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 320) {
+        backToTop.classList.add("visible");
+      } else {
+        backToTop.classList.remove("visible");
+      }
+    });
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Initialize
+    updateActiveNav();
+  </script>
+</body>
+</html>
